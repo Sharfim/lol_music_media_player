@@ -1,0 +1,196 @@
+/* --- Базовые настройки --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Главный контейнер: сетка (слева панель, справа/снизу плеер) --- */
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr; /* Слева 280px, справа — всё остальное */
+    grid-template-rows: 1fr 90px;     /* Основная часть и нижняя панель плеера */
+    grid-template-areas: 
+        "sidebar content"
+        "player player";            /* Плеер растягивается на обе колонки внизу */
+    height: 100vh;
+}
+
+/* --- Левая панель (Плейлисты) --- */
+.container > div:first-child {
+    grid-area: sidebar;
+    background-color: #000000;
+    padding: 20px;
+    border-right: 1px solid #282828;
+    overflow-y: auto;
+}
+
+.container > div:first-child > p {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #b3b3b3;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Стилизация выпадающих списков (details/summary) */
+details {
+    margin-bottom: 10px;
+}
+
+summary {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #b3b3b3;
+    transition: background 0.2s, color 0.2s;
+    list-style: none; /* Убираем стандартный треугольник */
+}
+
+summary::-webkit-details-marker {
+    display: none; /* Убираем треугольник в Chrome */
+}
+
+summary:hover {
+    background-color: #1f1f1f;
+    color: #ffffff;
+}
+
+details[open] summary {
+    color: #1db954; /* Зеленый цвет, если список открыт */
+}
+
+/* Список треков внутри плейлиста */
+details ul {
+    list-style: none;
+    padding-left: 10px;
+    margin-top: 5px;
+}
+
+details ul div {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    background-color: #181818;
+    gap: 10px;
+}
+
+details ul div:hover {
+    background-color: #282828;
+}
+
+details ul div img {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+details ul div p {
+    font-size: 14px;
+    flex-grow: 1;
+    color: #e0e0e0;
+}
+
+/* Кнопки воспроизведения внутри плейлиста */
+details ul div button {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+details ul div button:hover {
+    opacity: 1;
+}
+
+details ul div button:active {
+    transform: scale(0.9);
+}
+
+/* Просто текст внутри плейлиста (например, "песня лол2") */
+details ul > p {
+    padding: 10px;
+    font-size: 14px;
+    color: #888;
+    cursor: default;
+}
+
+/* --- Нижняя панель (Плеер) --- */
+#music_player {
+    grid-area: player;
+    background-color: #181818;
+    border-top: 1px solid #282828;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Центрируем элементы плеера */
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* Кнопки в нижней панели */
+#music_player button {
+    background-color: #282828;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#music_player button:hover {
+    background-color: #3e3e3e;
+}
+
+#music_player button:active {
+    transform: scale(0.9);
+}
+
+/* Главная кнопка Play (белая, чтобы выделялась) */
+#play-btn {
+    background-color: #ffffff;
+    color: #000000;
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+}
+
+#play-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Кнопки громкости */
+#increase_volume, #lower_volume {
+    background-color: #282828;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* --- Адаптивность для маленьких экранов (опционально) --- */
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 200px 1fr; /* Сужаем панель на маленьких экранах */
+    }
+}

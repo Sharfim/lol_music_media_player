@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri App</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <div id="playlists-tree">
+      <p>плейлисты</p>
+      <ul>
+        <details>
+          <summary>плейлист лол</summary>
+          <ul>
+            <div>
+              <img src="../../Downloads/l.jpg" alt="r" />
+              <button id="bth_m_2">▶️</button>
+              <p>новая мания</p>
+            </div>
+            <div>
+              <button id="bth_m_1">▶️</button>
+              <p>битва против мира</p>
+            </div>
+          </ul>
+        </details>
+        <details>
+          <summary>плейлист лол2</summary>
+          <ul>
+            <p>песня лол2</p>
+            <p>kek2</p>
+          </ul>
+        </details>
+      </ul>
+    </div>
+
+    <div id="songs">
+    </div>
+
+    <div id="tabs">
+      <button>add new track</button>
+      <button>add new cover</button>
+      <button>create a new song</button>
+      <button>create a new author</button>
+      <button>crate a new playlist</button>
+      <button>crate a new tag</button>
+    </div>
+
+      <div id="music_player">
+        <img id="music_player_img" />
+        <button id="play_past_track">👈</button>
+        <button id="play-btn">▶️</button>
+        <button id="play_future_track">👉</button>
+        <button id="increase_volume">+</button>
+        <button id="lower_volume">-</button>
+      </div>
+  </body>
+</html>
